@@ -1,0 +1,437 @@
+[
+  {
+    "id": "html",
+    "category": "前端三剑客",
+    "icon": "H",
+    "title": "HTML",
+    "badge": "前端三剑客 · 基础篇",
+    "description": "超文本标记语言（HyperText Markup Language），构建网页结构的基石。以下是面试中高频出现的 HTML 知识点。",
+    "qa": [
+      {
+        "num": "01",
+        "question": "DOCTYPE 的作用是什么？",
+        "answer": "<p><code>&lt;!DOCTYPE html&gt;</code> 声明位于文档最前面，用于告诉浏览器以什么标准解析页面。</p>\r\n        <ul>\r\n          <li><strong>HTML5</strong>：只需写 <code>&lt;!DOCTYPE html&gt;</code>，触发<strong>标准模式</strong></li>\r\n          <li><strong>不写 DOCTYPE</strong>：浏览器进入<strong>怪异模式（Quirks Mode）</strong>，盒模型、对齐方式等行为与标准不一致</li>\r\n        </ul>\r\n        <div class=\"tip\">面试要点：DOCTYPE 不是 HTML 标签，它是一条指令，告诉浏览器使用哪种 HTML 规范来渲染页面。</div>"
+      },
+      {
+        "num": "02",
+        "question": "说说 HTML5 的新特性",
+        "answer": "<p>HTML5 相比 HTML4 增加了以下重要特性：</p>\r\n        <ul>\r\n          <li><strong>语义化标签</strong>：<code>header</code>、<code>nav</code>、<code>section</code>、<code>article</code>、<code>aside</code>、<code>footer</code></li>\r\n          <li><strong>多媒体标签</strong>：<code>audio</code>、<code>video</code> 取代 Flash</li>\r\n          <li><strong>Canvas / SVG</strong>：原生绘图能力</li>\r\n          <li><strong>表单增强</strong>：<code>date</code>、<code>email</code>、<code>number</code>、<code>range</code>、<code>color</code> 等新 input 类型</li>\r\n          <li><strong>本地存储</strong>：<code>localStorage</code>、<code>sessionStorage</code>、<code>IndexedDB</code></li>\r\n          <li><strong>地理位置</strong>：Geolocation API</li>\r\n          <li><strong>拖拽 API</strong>：Drag and Drop</li>\r\n          <li><strong>Web Worker</strong>：多线程 JavaScript</li>\r\n          <li><strong>WebSocket</strong>：全双工通信</li>\r\n        </ul>"
+      },
+      {
+        "num": "03",
+        "question": "行内元素、块级元素和行内块元素的区别？",
+        "answer": "<ul>\r\n          <li><strong>块级元素</strong>：独占一行，可设宽高。<code>div</code>、<code>p</code>、<code>h1~h6</code>、<code>ul</code>、<code>table</code></li>\r\n          <li><strong>行内元素</strong>：不独占一行，宽高由内容决定，<strong>不可设宽高</strong>。<code>span</code>、<code>a</code>、<code>strong</code>、<code>em</code>、<code>label</code></li>\r\n          <li><strong>行内块元素</strong>：不独占一行，<strong>可设宽高</strong>。<code>img</code>、<code>input</code>、<code>button</code>、<code>td</code></li>\r\n        </ul>\r\n        <div class=\"tip\">可通过 <code>display</code> 属性相互转换：<code>display:block / inline / inline-block</code></div>"
+      },
+      {
+        "num": "04",
+        "question": "localStorage、sessionStorage、cookie 的区别？",
+        "answer": "<ul>\r\n          <li><strong>cookie</strong>：大小 4KB，每次请求自动携带，可设过期时间，主要用于身份认证</li>\r\n          <li><strong>localStorage</strong>：大小 5~10MB，<strong>永久存储</strong>，手动清除才消失，同源共享</li>\r\n          <li><strong>sessionStorage</strong>：大小 5~10MB，<strong>当前会话有效</strong>，关闭标签页即清除</li>\r\n        </ul>\r\n        <pre><code>// localStorage 基本操作\r\nlocalStorage.setItem('key', 'value');\r\nlocalStorage.getItem('key');\r\nlocalStorage.removeItem('key');\r\nlocalStorage.clear();</code></pre>"
+      },
+      {
+        "num": "05",
+        "question": "什么是语义化标签？为什么要语义化？",
+        "answer": "<p>语义化标签是指用有意义的标签名来描述内容，如 <code>&lt;header&gt;</code> 表示页头，<code>&lt;nav&gt;</code> 表示导航，<code>&lt;article&gt;</code> 表示独立文章。</p>\r\n        <p><strong>语义化的好处：</strong></p>\r\n        <ul>\r\n          <li>结构清晰，代码可读性更好</li>\r\n          <li>利于 SEO，搜索引擎更容易理解页面内容</li>\r\n          <li>方便屏幕阅读器等辅助设备解析，提升<strong>无障碍访问</strong></li>\r\n          <li>在没有 CSS 的情况下页面也能呈现良好的结构</li>\r\n        </ul>"
+      },
+      {
+        "num": "06",
+        "question": "script 标签的 defer 和 async 属性有什么区别？",
+        "answer": "<ul>\r\n          <li><strong>无属性</strong>：遇到 script 立即下载并执行，阻塞 HTML 解析</li>\r\n          <li><strong>async</strong>：异步下载，下载完成后<strong>立即执行</strong>，执行时阻塞解析。多个 async 脚本<strong>执行顺序不确定</strong></li>\r\n          <li><strong>defer</strong>：异步下载，等到 HTML 解析完成后<strong>按顺序执行</strong>（在 DOMContentLoaded 之前）</li>\r\n        </ul>\r\n        <pre><code>&lt;!-- 不阻塞，按顺序执行，推荐 --&gt;\r\n&lt;script src=\"app.js\" defer&gt;&lt;/script&gt;\r\n\r\n&lt;!-- 不阻塞，下载完就执行，适合独立脚本 --&gt;\r\n&lt;script src=\"analytics.js\" async&gt;&lt;/script&gt;</code></pre>\r\n        <div class=\"tip\">面试结论：依赖 DOM 的脚本用 defer，不依赖 DOM 的独立脚本用 async。</div>"
+      },
+      {
+        "num": "07",
+        "question": "从输入 URL 到页面展示发生了什么？",
+        "answer": "<ol style=\"padding-left:20px\">\r\n          <li><strong>DNS 解析</strong>：域名 → IP 地址（递归查询 + 缓存）</li>\r\n          <li><strong>TCP 连接</strong>：三次握手建立连接（HTTPS 还有 TLS 握手）</li>\r\n          <li><strong>发送 HTTP 请求</strong></li>\r\n          <li><strong>服务器处理</strong>：返回响应（HTML / JSON 等）</li>\r\n          <li><strong>浏览器解析渲染</strong>：\r\n            <ul>\r\n              <li>解析 HTML 构建 <strong>DOM 树</strong></li>\r\n              <li>解析 CSS 构建 <strong>CSSOM 树</strong></li>\r\n              <li>DOM + CSSOM 合并成 <strong>渲染树（Render Tree）</strong></li>\r\n              <li><strong>布局（Layout）</strong>：计算元素位置大小</li>\r\n              <li><strong>绘制（Paint）</strong>：填充像素</li>\r\n              <li><strong>合成（Composite）</strong>：GPU 合成图层</li>\r\n            </ul>\r\n          </li>\r\n        </ol>"
+      },
+      {
+        "num": "08",
+        "question": "如何优化页面加载性能？",
+        "answer": "<ul>\r\n          <li><strong>减少 HTTP 请求</strong>：合并文件、雪碧图、内联小资源</li>\r\n          <li><strong>压缩资源</strong>：Gzip / Brotli、压缩图片（WebP）、压缩 JS/CSS</li>\r\n          <li><strong>缓存策略</strong>：强缓存（Cache-Control）、协商缓存（ETag）</li>\r\n          <li><strong>懒加载</strong>：图片 <code>loading=\"lazy\"</code>、组件按需加载</li>\r\n          <li><strong>CDN 加速</strong>：静态资源分发到边缘节点</li>\r\n          <li><strong>预加载</strong>：<code>&lt;link rel=\"preload\"&gt;</code> 提前加载关键资源</li>\r\n          <li><strong>减少回流重绘</strong>：批量操作 DOM、使用 transform 代替 top/left</li>\r\n          <li><strong>合理使用 defer/async</strong>：避免脚本阻塞渲染</li>\r\n        </ul>"
+      },
+      {
+        "num": "09",
+        "question": "meta viewport 的作用是什么？",
+        "answer": "<p>控制移动端页面的视口大小和缩放，是响应式设计的必备标签：</p>\r\n        <pre><code>&lt;meta name=\"viewport\" \r\n      content=\"width=device-width, initial-scale=1, \r\n      maximum-scale=1, user-scalable=no\"&gt;</code></pre>\r\n        <ul>\r\n          <li><code>width=device-width</code>：视口宽度等于设备宽度</li>\r\n          <li><code>initial-scale=1</code>：初始缩放比例为 1</li>\r\n          <li><code>user-scalable=no</code>：禁止用户手动缩放</li>\r\n        </ul>\r\n        <div class=\"tip\">不写这个标签，移动端浏览器会以默认 980px 宽度渲染，导致页面缩放变小。</div>"
+      },
+      {
+        "num": "10",
+        "question": "iframe 有哪些优缺点？",
+        "answer": "<p><strong>优点：</strong></p>\r\n        <ul>\r\n          <li>隔离样式和脚本，适合嵌入第三方内容</li>\r\n          <li>并行加载，不阻塞主页面</li>\r\n        </ul>\r\n        <p><strong>缺点：</strong></p>\r\n        <ul>\r\n          <li>不利于 SEO，搜索引擎爬虫不抓取 iframe 内容</li>\r\n          <li>阻塞主页面的 <code>onload</code> 事件</li>\r\n          <li>增加 HTTP 请求，影响性能</li>\r\n          <li>跨域通信复杂（需用 postMessage）</li>\r\n          <li>移动端体验差，滚动和缩放有问题</li>\r\n        </ul>"
+      }
+    ]
+  },
+  {
+    "id": "css",
+    "category": "前端三剑客",
+    "icon": "C",
+    "title": "CSS",
+    "badge": "前端三剑客 · 样式篇",
+    "description": "层叠样式表（Cascading Style Sheets），让网页变得美观动人。以下是 CSS 面试高频知识点。",
+    "qa": [
+      {
+        "num": "01",
+        "question": "说说 CSS 盒模型",
+        "answer": "<p>CSS 盒模型由 <strong>content（内容）、padding（内边距）、border（边框）、margin（外边距）</strong> 组成。</p>\r\n        <ul>\r\n          <li><strong>标准盒模型（W3C）</strong>：<code>box-sizing: content-box</code>，<code>width</code> 只包含 content</li>\r\n          <li><strong>IE 盒模型</strong>：<code>box-sizing: border-box</code>，<code>width</code> 包含 content + padding + border</li>\r\n        </ul>\r\n        <pre><code>/* 推荐全局使用 border-box */\r\n* { box-sizing: border-box; }</code></pre>\r\n        <div class=\"tip\">面试要点：border-box 让宽度计算更直观，实际开发中几乎都会全局设置 border-box。</div>"
+      },
+      {
+        "num": "02",
+        "question": "什么是 BFC？如何创建 BFC？",
+        "answer": "<p><strong>BFC（Block Formatting Context，块级格式化上下文）</strong>是一个独立的渲染区域，内部元素的布局不会影响外部。</p>\r\n        <p><strong>BFC 的特性：</strong></p>\r\n        <ul>\r\n          <li>内部 Box 垂直方向上一个接一个放置</li>\r\n          <li>BFC 区域不会与浮动元素重叠</li>\r\n          <li>计算 BFC 高度时，浮动元素也参与计算</li>\r\n          <li>BFC 内外 margin 不会折叠</li>\r\n        </ul>\r\n        <p><strong>创建 BFC 的方式：</strong></p>\r\n        <pre><code>/* 常用方式 */\r\noverflow: hidden | auto | scroll;\r\ndisplay: flow-root;     /* 专为创建 BFC 设计 */\r\nposition: absolute | fixed;\r\nfloat: left | right;\r\ndisplay: flex | grid | inline-block;</code></pre>\r\n        <div class=\"tip\">经典应用：清除浮动、防止 margin 塌陷、实现自适应两栏布局。</div>"
+      },
+      {
+        "num": "03",
+        "question": "CSS 选择器优先级是怎样的？",
+        "answer": "<p>优先级从高到低：</p>\r\n        <ol>\r\n          <li><code>!important</code> — 最高优先级（慎用）</li>\r\n          <li><strong>内联样式</strong> — <code>style=\"...\"</code>（1000）</li>\r\n          <li><strong>ID 选择器</strong> — <code>#id</code>（100）</li>\r\n          <li><strong>类 / 伪类 / 属性选择器</strong> — <code>.class</code>、<code>:hover</code>、<code>[type]</code>（10）</li>\r\n          <li><strong>标签 / 伪元素选择器</strong> — <code>div</code>、<code>::before</code>（1）</li>\r\n          <li><strong>通配符</strong> — <code>*</code>（0）</li>\r\n        </ol>\r\n        <div class=\"tip\">相同优先级时，后写的覆盖先写的（层叠规则）。</div>"
+      },
+      {
+        "num": "04",
+        "question": "如何实现元素水平垂直居中？",
+        "answer": "<p><strong>方案一：Flex（最常用）</strong></p>\r\n        <pre><code>.parent {\r\n  display: flex;\r\n  justify-content: center;\r\n  align-items: center;\r\n}</code></pre>\r\n        <p><strong>方案二：Grid</strong></p>\r\n        <pre><code>.parent {\r\n  display: grid;\r\n  place-items: center;\r\n}</code></pre>\r\n        <p><strong>方案三：定位 + transform</strong></p>\r\n        <pre><code>.child {\r\n  position: absolute;\r\n  top: 50%; left: 50%;\r\n  transform: translate(-50%, -50%);\r\n}</code></pre>\r\n        <p><strong>方案四：定位 + margin auto（需固定宽高）</strong></p>\r\n        <pre><code>.child {\r\n  position: absolute;\r\n  top: 0; right: 0; bottom: 0; left: 0;\r\n  margin: auto;\r\n  width: 200px; height: 200px;\r\n}</code></pre>"
+      },
+      {
+        "num": "05",
+        "question": "说说 Flex 布局的常用属性",
+        "answer": "<p><strong>容器属性（设在父元素上）：</strong></p>\r\n        <ul>\r\n          <li><code>flex-direction</code>：主轴方向 <code>row | column | row-reverse | column-reverse</code></li>\r\n          <li><code>justify-content</code>：主轴对齐 <code>flex-start | center | space-between | space-around | space-evenly</code></li>\r\n          <li><code>align-items</code>：交叉轴对齐 <code>stretch | center | flex-start | flex-end | baseline</code></li>\r\n          <li><code>flex-wrap</code>：是否换行 <code>nowrap | wrap | wrap-reverse</code></li>\r\n          <li><code>gap</code>：间距 <code>gap: 16px</code></li>\r\n        </ul>\r\n        <p><strong>项目属性（设在子元素上）：</strong></p>\r\n        <ul>\r\n          <li><code>flex-grow</code>：放大比例（默认 0，不放大）</li>\r\n          <li><code>flex-shrink</code>：缩小比例（默认 1，可缩小）</li>\r\n          <li><code>flex-basis</code>：初始大小（默认 auto）</li>\r\n          <li><code>flex: 1</code> = <code>flex: 1 1 0%</code>（等分剩余空间）</li>\r\n          <li><code>align-self</code>：单独设置交叉轴对齐</li>\r\n        </ul>"
+      },
+      {
+        "num": "06",
+        "question": "position 的值有哪些？区别是什么？",
+        "answer": "<ul>\r\n          <li><code>static</code>：默认值，正常文档流，top/left 无效</li>\r\n          <li><code>relative</code>：相对定位，相对自身原位置偏移，<strong>不脱离文档流</strong></li>\r\n          <li><code>absolute</code>：绝对定位，相对最近的非 static 祖先定位，<strong>脱离文档流</strong></li>\r\n          <li><code>fixed</code>：固定定位，相对浏览器视口，<strong>脱离文档流</strong></li>\r\n          <li><code>sticky</code>：粘性定位，滚动到阈值前是 relative，到达后变 fixed</li>\r\n        </ul>\r\n        <pre><code>/* sticky 经典用法：吸顶导航 */\r\n.header {\r\n  position: sticky;\r\n  top: 0;\r\n  z-index: 100;\r\n}</code></pre>"
+      },
+      {
+        "num": "07",
+        "question": "如何清除浮动？",
+        "answer": "<p><strong>方案一：BFC 清除浮动</strong></p>\r\n        <pre><code>.clearfix { overflow: hidden; }\r\n/* 或 */\r\n.clearfix { display: flow-root; }</code></pre>\r\n        <p><strong>方案二：伪元素清除浮动（最推荐）</strong></p>\r\n        <pre><code>.clearfix::after {\r\n  content: '';\r\n  display: block;\r\n  clear: both;\r\n}</code></pre>\r\n        <p><strong>方案三：额外标签法</strong></p>\r\n        <pre><code>&lt;div style=\"clear:both\"&gt;&lt;/div&gt;</code></pre>\r\n        <div class=\"tip\">推荐使用伪元素方案，不影响布局且无副作用。</div>"
+      },
+      {
+        "num": "08",
+        "question": "如何实现响应式设计？",
+        "answer": "<ul>\r\n          <li><strong>媒体查询</strong>：<code>@media (max-width: 768px) { ... }</code></li>\r\n          <li><strong>弹性单位</strong>：使用 <code>rem</code>、<code>em</code>、<code>vw</code>、<code>vh</code>、<code>%</code> 代替 <code>px</code></li>\r\n          <li><strong>Flex / Grid 布局</strong>：自适应弹性布局</li>\r\n          <li><strong>响应式图片</strong>：<code>img { max-width: 100%; height: auto; }</code></li>\r\n          <li><strong>移动优先</strong>：先写移动端样式，再用 <code>min-width</code> 逐步增强</li>\r\n        </ul>\r\n        <pre><code>/* 移动优先示例 */\r\n.grid { grid-template-columns: 1fr; }\r\n@media (min-width: 768px) {\r\n  .grid { grid-template-columns: 1fr 1fr; }\r\n}\r\n@media (min-width: 1024px) {\r\n  .grid { grid-template-columns: 1fr 1fr 1fr; }\r\n}</code></pre>"
+      },
+      {
+        "num": "09",
+        "question": "重绘和回流（重排）的区别？如何避免？",
+        "answer": "<ul>\r\n          <li><strong>回流（Reflow / Layout）</strong>：元素的大小、位置发生变化，触发重新布局。<strong>开销大</strong></li>\r\n          <li><strong>重绘（Repaint）</strong>：外观变化（颜色、背景等），不影响布局。<strong>开销较小</strong></li>\r\n        </ul>\r\n        <p><strong>回流一定会触发重绘，重绘不一定触发回流。</strong></p>\r\n        <p><strong>避免方法：</strong></p>\r\n        <ul>\r\n          <li>使用 <code>transform</code> 代替 <code>top/left</code> 动画</li>\r\n          <li>使用 <code>visibility: hidden</code> 代替 <code>display: none</code></li>\r\n          <li>批量修改 DOM：使用 DocumentFragment 或先 <code>display:none</code></li>\r\n          <li>避免逐条修改样式，使用 CSS class 切换</li>\r\n          <li>避免频繁读取触发回流的属性（offsetTop、scrollTop 等）</li>\r\n        </ul>"
+      },
+      {
+        "num": "10",
+        "question": "CSS3 有哪些新特性？",
+        "answer": "<ul>\r\n          <li><strong>选择器</strong>：<code>:nth-child()</code>、<code>::before</code>、<code>:not()</code> 等</li>\r\n          <li><strong>圆角与阴影</strong>：<code>border-radius</code>、<code>box-shadow</code></li>\r\n          <li><strong>渐变</strong>：<code>linear-gradient()</code>、<code>radial-gradient()</code></li>\r\n          <li><strong>变换</strong>：<code>transform: translate/rotate/scale/skew</code></li>\r\n          <li><strong>过渡</strong>：<code>transition</code></li>\r\n          <li><strong>动画</strong>：<code>@keyframes</code> + <code>animation</code></li>\r\n          <li><strong>弹性布局</strong>：<code>flex</code></li>\r\n          <li><strong>网格布局</strong>：<code>grid</code></li>\r\n          <li><strong>自定义属性</strong>：<code>--var</code> + <code>var()</code></li>\r\n          <li><strong>媒体查询</strong>：<code>@media</code></li>\r\n        </ul>\r\n        <pre><code>/* CSS 变量 */\r\n:root {\r\n  --primary: #1572b6;\r\n}\r\n.btn {\r\n  background: var(--primary);\r\n  transition: all 0.3s ease;\r\n}\r\n.btn:hover {\r\n  transform: translateY(-2px);\r\n  box-shadow: 0 4px 12px rgba(21,114,182,.3);\r\n}</code></pre>"
+      }
+    ]
+  },
+  {
+    "id": "javascript",
+    "category": "前端三剑客",
+    "icon": "JS",
+    "title": "JavaScript",
+    "badge": "前端三剑客 · 核心篇",
+    "description": "网页交互的灵魂，前端必备编程语言。以下是 JavaScript 面试高频知识点，也是进阶前端的必修课。",
+    "qa": [
+      {
+        "num": "01",
+        "question": "什么是闭包？闭包的应用场景有哪些？",
+        "answer": "<p><strong>闭包</strong>是指一个函数能够访问其外部函数作用域中的变量，即使外部函数已经执行完毕。</p>\r\n        <pre><code>function createCounter() {\r\n  let count = 0;  // 外部变量\r\n  return function() {  // 闭包\r\n    count++;\r\n    return count;\r\n  };\r\n}\r\nconst counter = createCounter();\r\ncounter(); // 1\r\ncounter(); // 2</code></pre>\r\n        <p><strong>应用场景：</strong></p>\r\n        <ul>\r\n          <li>数据私有化（模块模式）</li>\r\n          <li>函数柯里化（Currying）</li>\r\n          <li>防抖节流函数实现</li>\r\n          <li>回调函数中保持变量引用</li>\r\n        </ul>\r\n        <div class=\"tip\">注意：闭包会一直占用内存，不当使用可能导致内存泄漏。</div>"
+      },
+      {
+        "num": "02",
+        "question": "说说原型与原型链",
+        "answer": "<ul>\r\n          <li>每个对象都有一个 <code>__proto__</code>（隐式原型），指向其构造函数的 <code>prototype</code></li>\r\n          <li>每个函数都有一个 <code>prototype</code>（显式原型），指向一个原型对象</li>\r\n          <li>原型对象上有 <code>constructor</code> 指回构造函数本身</li>\r\n        </ul>\r\n        <pre><code>function Person(name) { this.name = name; }\r\nPerson.prototype.sayHi = function() {\r\n  console.log('Hi, ' + this.name);\r\n};\r\n\r\nconst p = new Person('Tom');\r\np.sayHi(); // Hi, Tom\r\n\r\n// 原型链：\r\n// p.__proto__ → Person.prototype\r\n// Person.prototype.__proto__ → Object.prototype\r\n// Object.prototype.__proto__ → null</code></pre>\r\n        <p><strong>查找过程</strong>：访问对象属性时，先在自身找，找不到沿 <code>__proto__</code> 向上查找，直到 <code>null</code>，这条链就是<strong>原型链</strong>。</p>"
+      },
+      {
+        "num": "03",
+        "question": "this 的指向规则是什么？",
+        "answer": "<ol>\r\n          <li><strong>默认绑定</strong>：独立函数调用，<code>this</code> → <code>window</code>（严格模式 <code>undefined</code>）</li>\r\n          <li><strong>隐式绑定</strong>：作为对象方法调用，<code>this</code> → 调用的对象</li>\r\n          <li><strong>显式绑定</strong>：<code>call</code> / <code>apply</code> / <code>bind</code>，<code>this</code> → 指定的对象</li>\r\n          <li><strong>new 绑定</strong>：<code>this</code> → 新创建的对象</li>\r\n          <li><strong>箭头函数</strong>：没有自己的 <code>this</code>，继承外层作用域的 <code>this</code></li>\r\n        </ol>\r\n        <pre><code>// 优先级：new > 显式 > 隐式 > 默认\r\nconst obj = {\r\n  name: 'Tom',\r\n  fn: () => console.log(this.name)  // 箭头函数，this 继承外层\r\n};\r\nobj.fn(); // undefined（不是 'Tom'）\r\n\r\nconst obj2 = {\r\n  name: 'Jerry',\r\n  fn() { console.log(this.name); }\r\n};\r\nobj2.fn(); // Jerry（隐式绑定）</code></pre>"
+      },
+      {
+        "num": "04",
+        "question": "说说 JavaScript 的事件循环（Event Loop）",
+        "answer": "<p>JavaScript 是单线程的，通过事件循环实现异步非阻塞：</p>\r\n        <ul>\r\n          <li><strong>调用栈（Call Stack）</strong>：同步代码依次执行</li>\r\n          <li><strong>宏任务队列（Macrotask）</strong>：setTimeout、setInterval、I/O、UI 渲染</li>\r\n          <li><strong>微任务队列（Microtask）</strong>：Promise.then、MutationObserver、queueMicrotask</li>\r\n        </ul>\r\n        <pre><code>console.log('1');              // 同步\r\n\r\nsetTimeout(() => {\r\n  console.log('2');            // 宏任务\r\n}, 0);\r\n\r\nPromise.resolve().then(() => {\r\n  console.log('3');            // 微任务\r\n});\r\n\r\nconsole.log('4');              // 同步\r\n\r\n// 输出顺序: 1 → 4 → 3 → 2</code></pre>\r\n        <div class=\"tip\">执行顺序：同步代码 → 清空微任务队列 → 执行一个宏任务 → 清空微任务 → 循环</div>"
+      },
+      {
+        "num": "05",
+        "question": "Promise 是什么？async/await 的原理？",
+        "answer": "<p><strong>Promise</strong> 是异步操作的解决方案，有三种状态：<code>pending</code> → <code>fulfilled</code> / <code>rejected</code>，状态一旦改变不可逆。</p>\r\n        <pre><code>// Promise 链式调用\r\nfetch('/api')\r\n  .then(res => res.json())\r\n  .then(data => console.log(data))\r\n  .catch(err => console.error(err));\r\n\r\n// async/await 是 Promise 的语法糖\r\nasync function getData() {\r\n  try {\r\n    const res = await fetch('/api');\r\n    const data = await res.json();\r\n    console.log(data);\r\n  } catch (err) {\r\n    console.error(err);\r\n  }\r\n}</code></pre>\r\n        <p><strong>常用 API</strong>：<code>Promise.all()</code>（全部成功）、<code>Promise.race()</code>（最快返回）、<code>Promise.allSettled()</code>（等所有完成）</p>"
+      },
+      {
+        "num": "06",
+        "question": "深拷贝和浅拷贝的区别？如何实现？",
+        "answer": "<ul>\r\n          <li><strong>浅拷贝</strong>：只拷贝第一层，嵌套对象仍共享引用</li>\r\n          <li><strong>深拷贝</strong>：递归拷贝所有层级，完全独立</li>\r\n        </ul>\r\n        <pre><code>// 浅拷贝\r\nconst shallow = { ...obj };           // 展开运算符\r\nconst shallow = Object.assign({}, obj);\r\n\r\n// 深拷贝\r\nconst deep = structuredClone(obj);     // 现代方案（推荐）\r\nconst deep = JSON.parse(JSON.stringify(obj)); // 简单方案，不支持函数/undefined/循环引用\r\n\r\n// 手写深拷贝\r\nfunction deepClone(obj, map = new WeakMap()) {\r\n  if (obj === null || typeof obj !== 'object') return obj;\r\n  if (map.has(obj)) return map.get(obj);\r\n  const clone = Array.isArray(obj) ? [] : {};\r\n  map.set(obj, clone);\r\n  for (const key in obj) {\r\n    if (obj.hasOwnProperty(key)) {\r\n      clone[key] = deepClone(obj[key], map);\r\n    }\r\n  }\r\n  return clone;\r\n}</code></pre>"
+      },
+      {
+        "num": "07",
+        "question": "防抖和节流的区别？如何实现？",
+        "answer": "<ul>\r\n          <li><strong>防抖（Debounce）</strong>：事件触发后等待一段时间再执行，期间再次触发则重新计时。<strong>只执行最后一次</strong></li>\r\n          <li><strong>节流（Throttle）</strong>：规定时间内只执行一次。<strong>降低执行频率</strong></li>\r\n        </ul>\r\n        <pre><code>// 防抖：搜索框输入\r\nfunction debounce(fn, delay) {\r\n  let timer;\r\n  return function(...args) {\r\n    clearTimeout(timer);\r\n    timer = setTimeout(() => fn.apply(this, args), delay);\r\n  };\r\n}\r\n\r\n// 节流：滚动事件\r\nfunction throttle(fn, interval) {\r\n  let last = 0;\r\n  return function(...args) {\r\n    const now = Date.now();\r\n    if (now - last >= interval) {\r\n      last = now;\r\n      fn.apply(this, args);\r\n    }\r\n  };\r\n}</code></pre>\r\n        <div class=\"tip\">防抖适用于搜索输入、窗口 resize；节流适用于滚动加载、按钮防连点。</div>"
+      },
+      {
+        "num": "08",
+        "question": "var、let、const 的区别？",
+        "answer": "<ul>\r\n          <li><code>var</code>：函数作用域，有<strong>变量提升</strong>，可重复声明，值可变</li>\r\n          <li><code>let</code>：块级作用域，有<strong>暂时性死区</strong>，不可重复声明，值可变</li>\r\n          <li><code>const</code>：块级作用域，必须初始化，不可重新赋值（但对象内部属性可改）</li>\r\n        </ul>\r\n        <pre><code>console.log(a); // undefined（变量提升）\r\nvar a = 1;\r\n\r\nconsole.log(b); // ReferenceError（暂时性死区）\r\nlet b = 2;\r\n\r\nconst c = 3;\r\nc = 4;          // TypeError\r\nconst obj = {};\r\nobj.name = 'Tom'; // OK，修改属性不是重新赋值</code></pre>"
+      },
+      {
+        "num": "09",
+        "question": "箭头函数和普通函数有什么区别？",
+        "answer": "<ul>\r\n          <li>没有自己的 <code>this</code>，继承外层作用域的 <code>this</code></li>\r\n          <li>没有 <code>arguments</code> 对象（用 <code>...args</code> 代替）</li>\r\n          <li>不能作为构造函数，不能使用 <code>new</code></li>\r\n          <li>没有 <code>prototype</code> 属性</li>\r\n          <li>不能用作 Generator 函数</li>\r\n        </ul>\r\n        <pre><code>// 箭头函数的 this 继承外层\r\nconst obj = {\r\n  name: 'Tom',\r\n  // 普通函数：this 指向 obj\r\n  greet() { console.log(this.name); },\r\n  // 箭头函数：this 继承外层（window/undefined）\r\n  arrow: () => console.log(this.name)\r\n};\r\nobj.greet();  // Tom\r\nobj.arrow();  // undefined</code></pre>"
+      },
+      {
+        "num": "10",
+        "question": "说说 JavaScript 的垃圾回收机制",
+        "answer": "<p>JS 有自动垃圾回收机制，常见算法：</p>\r\n        <ul>\r\n          <li><strong>标记清除（Mark-Sweep）</strong>：从根对象出发，标记所有可达对象，清除未标记的。现代 V8 引擎主要使用此算法的改进版</li>\r\n          <li><strong>引用计数（Reference Counting）</strong>：引用数为 0 时回收。但无法处理<strong>循环引用</strong></li>\r\n        </ul>\r\n        <p><strong>常见内存泄漏场景：</strong></p>\r\n        <ul>\r\n          <li>意外的全局变量（未用 <code>let/const</code> 声明）</li>\r\n          <li>被遗忘的定时器（<code>setInterval</code> 未清除）</li>\r\n          <li>闭包引用不需要的变量</li>\r\n          <li>脱离 DOM 的引用（已删除的元素仍被变量引用）</li>\r\n          <li>事件监听器未移除</li>\r\n        </ul>\r\n        <pre><code>// 内存泄漏示例\r\nfunction leak() {\r\n  const bigData = new Array(1000000);\r\n  return function() {\r\n    console.log('leak'); // bigData 被闭包引用，无法回收\r\n  };\r\n}</code></pre>"
+      }
+    ]
+  },
+  {
+    "id": "vue2",
+    "category": "Web 框架",
+    "icon": "V2",
+    "title": "Vue 2",
+    "badge": "前端框架 · 经典版",
+    "description": "渐进式 JavaScript 框架，Vue 2 经典版本。以下是 Vue2 面试高频知识点。",
+    "qa": [
+      {
+        "num": "01",
+        "question": "Vue2 的生命周期有哪些？",
+        "answer": "<p>Vue2 生命周期分为四个阶段：</p>\r\n        <ul>\r\n          <li><strong>创建阶段</strong>：<code>beforeCreate</code> → <code>created</code>（可访问 data/methods）</li>\r\n          <li><strong>挂载阶段</strong>：<code>beforeMount</code> → <code>mounted</code>（DOM 已渲染）</li>\r\n          <li><strong>更新阶段</strong>：<code>beforeUpdate</code> → <code>updated</code></li>\r\n          <li><strong>销毁阶段</strong>：<code>beforeDestroy</code> → <code>destroyed</code></li>\r\n        </ul>\r\n        <div class=\"tip\">常见面试追问：在哪发请求？→ created 或 mounted。在哪操作 DOM？→ mounted。在哪清除定时器？→ beforeDestroy。</div>\r\n        <pre><code>export default {\r\n  data() { return { msg: 'hello' } },\r\n  created() {\r\n    console.log('data 已初始化', this.msg);\r\n  },\r\n  mounted() {\r\n    console.log('DOM 已挂载');\r\n    this.timer = setInterval(() => {}, 1000);\r\n  },\r\n  beforeDestroy() {\r\n    clearInterval(this.timer); // 清除定时器\r\n  }\r\n}</code></pre>"
+      },
+      {
+        "num": "02",
+        "question": "Vue2 双向绑定原理是什么？",
+        "answer": "<p>Vue2 基于 <code>Object.defineProperty</code> 实现<strong>数据劫持 + 发布订阅</strong>模式：</p>\r\n        <ol>\r\n          <li><strong>Observer</strong>：递归遍历 data，用 <code>defineProperty</code> 的 <code>getter/setter</code> 劫持每个属性</li>\r\n          <li><strong>Dep</strong>：每个属性都有一个依赖收集器，getter 时收集 Watcher</li>\r\n          <li><strong>Watcher</strong>：setter 触发时通知所有 Watcher 更新视图</li>\r\n          <li><strong>Compiler</strong>：解析模板指令，初始化视图并绑定更新函数</li>\r\n        </ol>\r\n        <pre><code>// 简化版原理\r\nObject.defineProperty(obj, 'key', {\r\n  get() {\r\n    Dep.target && dep.addDep(Dep.target); // 收集依赖\r\n    return value;\r\n  },\r\n  set(newVal) {\r\n    if (newVal === value) return;\r\n    value = newVal;\r\n    dep.notify(); // 通知更新\r\n  }\r\n});</code></pre>\r\n        <div class=\"tip\">局限性：无法监听数组下标修改和对象属性新增/删除（需用 <code>$set</code> / <code>$delete</code>）。Vue3 改用 Proxy 解决了此问题。</div>"
+      },
+      {
+        "num": "03",
+        "question": "Vue 组件间通信有哪些方式？",
+        "answer": "<ul>\r\n          <li><strong>父→子</strong>：<code>props</code></li>\r\n          <li><strong>子→父</strong>：<code>$emit</code> 触发自定义事件</li>\r\n          <li><strong>兄弟组件</strong>：EventBus（<code>$on</code> / <code>$emit</code>）、Vuex</li>\r\n          <li><strong>跨层级</strong>：<code>provide</code> / <code>inject</code>（祖先→后代）</li>\r\n          <li><strong>任意组件</strong>：Vuex / Pinia 状态管理</li>\r\n          <li><strong>ref</strong>：父组件直接访问子组件实例</li>\r\n          <li><strong>$attrs / $listeners</strong>：透传属性和事件</li>\r\n        </ul>\r\n        <pre><code>// 父子通信\r\n// 父组件\r\n&lt;Child :msg=\"message\" @update=\"handleUpdate\" /&gt;\r\n\r\n// 子组件\r\nexport default {\r\n  props: ['msg'],\r\n  methods: {\r\n    notify() { this.$emit('update', 'new value'); }\r\n  }\r\n}</code></pre>"
+      },
+      {
+        "num": "04",
+        "question": "computed 和 watch 的区别？",
+        "answer": "<ul>\r\n          <li><strong>computed</strong>：计算属性，<strong>有缓存</strong>，依赖不变时不重新计算，必须返回值</li>\r\n          <li><strong>watch</strong>：监听器，数据变化时执行副作用（异步操作、深度监听），不需要返回值</li>\r\n        </ul>\r\n        <pre><code>export default {\r\n  data() {\r\n    return { firstName: 'Peng', lastName: 'Hui' };\r\n  },\r\n  computed: {\r\n    fullName() {\r\n      // 依赖 firstName/lastName，有缓存\r\n      return this.firstName + ' ' + this.lastName;\r\n    }\r\n  },\r\n  watch: {\r\n    fullName(newVal, oldVal) {\r\n      // fullName 变化时执行副作用\r\n      console.log('名字变了:', newVal);\r\n    }\r\n  }\r\n}</code></pre>\r\n        <div class=\"tip\">能用 computed 就不用 watch。watch 适合异步或开销较大的操作。</div>"
+      },
+      {
+        "num": "05",
+        "question": "v-if 和 v-show 的区别？",
+        "answer": "<ul>\r\n          <li><code>v-if</code>：条件为 false 时<strong>不渲染 DOM</strong>，切换时创建/销毁元素，有更高的切换开销</li>\r\n          <li><code>v-show</code>：始终渲染 DOM，通过 <code>display: none</code> 控制显隐，有更高的初始渲染开销</li>\r\n        </ul>\r\n        <div class=\"tip\">使用场景：频繁切换用 v-show，条件很少改变用 v-if。v-if 可配合 v-else / v-else-if 使用。</div>\r\n        <p><strong>注意</strong>：<code>v-if</code> 和 <code>v-for</code> 不要一起用！v-for 优先级更高，导致每次循环都判断 v-if。应该用 computed 过滤数据。</p>"
+      },
+      {
+        "num": "06",
+        "question": "v-for 中 key 的作用是什么？",
+        "answer": "<p><code>key</code> 是虚拟 DOM Diff 算法的<strong>节点标识</strong>，帮助 Vue 识别哪些元素改变了：</p>\r\n        <ul>\r\n          <li>高效更新虚拟 DOM：复用已有节点，只移动而非重新创建</li>\r\n          <li>避免就地复用导致的渲染错误（如输入框内容错位）</li>\r\n        </ul>\r\n        <pre><code>&lt;!-- 正确：用唯一 id --&gt;\r\n&lt;li v-for=\"item in list\" :key=\"item.id\"&gt;{{ item.name }}&lt;/li&gt;\r\n\r\n&lt;!-- 错误：用 index 作为 key --&gt;\r\n&lt;li v-for=\"(item, index) in list\" :key=\"index\"&gt;{{ item.name }}&lt;/li&gt;</code></pre>\r\n        <div class=\"tip\">用 index 做 key 的问题：列表插入/删除时，index 变化导致 Diff 复用错误节点，可能引起数据错乱和性能下降。</div>"
+      },
+      {
+        "num": "07",
+        "question": "$nextTick 的作用是什么？",
+        "answer": "<p>Vue 更新 DOM 是<strong>异步</strong>的（批量更新策略）。<code>$nextTick</code> 在下次 DOM 更新循环结束后执行回调，确保能拿到更新后的 DOM。</p>\r\n        <pre><code>export default {\r\n  methods: {\r\n    updateMsg() {\r\n      this.msg = '新内容';\r\n      console.log(this.$el.textContent); // 旧内容\r\n      this.$nextTick(() => {\r\n        console.log(this.$el.textContent); // 新内容\r\n      });\r\n    }\r\n  }\r\n}</code></pre>\r\n        <div class=\"tip\">原理：内部使用微任务（Promise.then / MutationObserver），确保在 DOM 更新后执行。</div>"
+      },
+      {
+        "num": "08",
+        "question": "说说 Vue 的虚拟 DOM 和 Diff 算法",
+        "answer": "<p><strong>虚拟 DOM</strong>：用 JS 对象描述真实 DOM 结构，数据变化先生成新 VNode，与旧 VNode 对比（Diff），最后只更新差异部分。</p>\r\n        <p><strong>Diff 算法策略</strong>（同层比较）：</p>\r\n        <ul>\r\n          <li><strong>同层比较</strong>：只比较同一层级的节点</li>\r\n          <li><strong>类型相同</strong>：复用 DOM，对比属性差异</li>\r\n          <li><strong>类型不同</strong>：直接替换整个子树</li>\r\n          <li><strong>列表 Diff</strong>：用 key 标识，尽量复用和移动节点，减少创建/删除</li>\r\n        </ul>\r\n        <pre><code>// 虚拟 DOM 结构\r\n{\r\n  tag: 'div',\r\n  props: { class: 'container' },\r\n  children: [\r\n    { tag: 'p', props: {}, children: ['Hello'] }\r\n  ]\r\n}</code></pre>"
+      },
+      {
+        "num": "09",
+        "question": "keep-alive 的作用是什么？",
+        "answer": "<p><code>&lt;keep-alive&gt;</code> 缓存不活动的组件实例，避免重复渲染，保留组件状态。</p>\r\n        <pre><code>&lt;keep-alive include=\"UserList,Detail\" \r\n            exclude=\"Login\"\r\n            :max=\"10\"&gt;\r\n  &lt;router-view /&gt;\r\n&lt;/keep-alive&gt;</code></pre>\r\n        <ul>\r\n          <li><code>include</code> / <code>exclude</code>：指定缓存哪些组件</li>\r\n          <li><code>max</code>：最大缓存数量（LRU 淘汰策略）</li>\r\n        </ul>\r\n        <p><strong>独有的生命周期</strong>：</p>\r\n        <ul>\r\n          <li><code>activated</code>：组件被激活时调用</li>\r\n          <li><code>deactivated</code>：组件被缓存时调用</li>\r\n        </ul>"
+      },
+      {
+        "num": "10",
+        "question": "mixin 的作用和问题？",
+        "answer": "<p><strong>mixin</strong> 用于抽取组件间的公共逻辑，实现代码复用。</p>\r\n        <pre><code>// mixin.js\r\nexport const myMixin = {\r\n  data() { return { count: 0 } },\r\n  methods: {\r\n    increment() { this.count++; }\r\n  }\r\n};\r\n\r\n// 组件中使用\r\nexport default {\r\n  mixins: [myMixin],\r\n  // 自动合并 data/methods/生命周期\r\n}</code></pre>\r\n        <p><strong>mixin 的问题</strong>：</p>\r\n        <ul>\r\n          <li>命名冲突：多个 mixin 的属性/方法可能重名</li>\r\n          <li>数据来源不清晰：组件中不知道某个方法来自哪个 mixin</li>\r\n          <li>调试困难：错误堆栈难以追踪</li>\r\n        </ul>\r\n        <div class=\"tip\">Vue3 用 Composition API（composables）替代 mixin，解决了以上问题。</div>"
+      }
+    ]
+  },
+  {
+    "id": "vue3",
+    "category": "Web 框架",
+    "icon": "V3",
+    "title": "Vue 3",
+    "badge": "前端框架 · 新世代",
+    "description": "Composition API、Proxy 响应式、性能全面提升，Vue 的全新篇章。以下是 Vue3 面试高频知识点。",
+    "qa": [
+      {
+        "num": "01",
+        "question": "Vue3 相比 Vue2 有哪些主要改进？",
+        "answer": "<ul>\r\n          <li><strong>响应式系统</strong>：<code>Object.defineProperty</code> → <code>Proxy</code>，支持数组索引/长度监听、Map/Set</li>\r\n          <li><strong>Composition API</strong>：逻辑组合复用，替代 mixin</li>\r\n          <li><strong>性能提升</strong>：编译优化（静态提升、PatchFlag）、更快的虚拟 DOM</li>\r\n          <li><strong>Tree-shaking</strong>：按需引入 API，减小打包体积</li>\r\n          <li><strong>Fragment</strong>：组件可以多根节点</li>\r\n          <li><strong>Teleport</strong>：组件内容传送到 DOM 任意位置</li>\r\n          <li><strong>Suspense</strong>：异步组件加载状态管理</li>\r\n          <li><strong>TypeScript 支持</strong>：源码用 TS 重写，类型支持更好</li>\r\n        </ul>"
+      },
+      {
+        "num": "02",
+        "question": "Composition API 和 Options API 的区别？",
+        "answer": "<p><strong>Options API</strong>：按选项组织代码（data/methods/computed/watch），相关逻辑分散在不同选项中。</p>\r\n        <p><strong>Composition API</strong>：按功能组织代码，相关逻辑集中在一起，可提取为 composable 复用。</p>\r\n        <pre><code>&lt;script setup&gt;\r\nimport { ref, computed, onMounted } from 'vue';\r\n\r\n// 所有用户相关逻辑在一起\r\nconst name = ref('Tom');\r\nconst age = ref(18);\r\nconst info = computed(() => `${name.value}, ${age.value}`);\r\n\r\nonMounted(() => {\r\n  console.log('mounted');\r\n});\r\n&lt;/script&gt;</code></pre>\r\n        <div class=\"tip\">Composition API 的核心优势：逻辑复用更清晰（composable），TypeScript 支持更好，大组件可维护性更高。</div>"
+      },
+      {
+        "num": "03",
+        "question": "Vue3 响应式原理（Proxy）和 Vue2 有什么区别？",
+        "answer": "<p><strong>Vue2（Object.defineProperty）</strong>：</p>\r\n        <ul>\r\n          <li>只能劫持已存在的属性，新增/删除属性需 <code>$set</code></li>\r\n          <li>无法监听数组索引和 length 变化（需重写数组方法）</li>\r\n          <li>初始化时递归遍历，性能开销大</li>\r\n        </ul>\r\n        <p><strong>Vue3（Proxy）</strong>：</p>\r\n        <ul>\r\n          <li>代理整个对象，新增/删除属性自动响应</li>\r\n          <li>支持数组索引、length、Map/Set 的监听</li>\r\n          <li>惰性响应式：访问时才递归代理，性能更好</li>\r\n        </ul>\r\n        <pre><code>// Vue3 响应式简化原理\r\nfunction reactive(target) {\r\n  return new Proxy(target, {\r\n    get(obj, key, receiver) {\r\n      track(obj, key);  // 收集依赖\r\n      const result = Reflect.get(obj, key, receiver);\r\n      return typeof result === 'object' ? reactive(result) : result;\r\n    },\r\n    set(obj, key, value, receiver) {\r\n      const result = Reflect.set(obj, key, value, receiver);\r\n      trigger(obj, key);  // 触发更新\r\n      return result;\r\n    }\r\n  });\r\n}</code></pre>"
+      },
+      {
+        "num": "04",
+        "question": "ref 和 reactive 的区别？",
+        "answer": "<ul>\r\n          <li><code>ref</code>：用于<strong>基本类型</strong>和引用类型，通过 <code>.value</code> 访问，模板中自动解包</li>\r\n          <li><code>reactive</code>：只用于<strong>对象/数组</strong>，直接访问属性，不需要 <code>.value</code></li>\r\n        </ul>\r\n        <pre><code>import { ref, reactive } from 'vue';\r\n\r\n// ref\r\nconst count = ref(0);\r\ncount.value++;          // JS 中用 .value\r\n&lt;span&gt;{{ count }}&lt;/span&gt;  // 模板中自动解包\r\n\r\n// reactive\r\nconst state = reactive({\r\n  name: 'Tom',\r\n  age: 18\r\n});\r\nstate.age = 20;         // 直接修改\r\n&lt;span&gt;{{ state.age }}&lt;/span&gt;</code></pre>\r\n        <div class=\"tip\">注意：reactive 不能直接替换整个对象（会丢失响应式），需要用 Object.assign 或 ref。解构 reactive 对象也会丢失响应式，需用 toRefs。</div>"
+      },
+      {
+        "num": "05",
+        "question": "watch 和 watchEffect 的区别？",
+        "answer": "<ul>\r\n          <li><code>watch</code>：需要明确指定监听的数据源，可获取新旧值，默认不立即执行</li>\r\n          <li><code>watchEffect</code>：自动收集回调中的响应式依赖，立即执行一次，无法获取旧值</li>\r\n        </ul>\r\n        <pre><code>// watch：明确指定监听\r\nwatch(count, (newVal, oldVal) => {\r\n  console.log(`${oldVal} → ${newVal}`);\r\n}, { immediate: true, deep: true });\r\n\r\n// 监听多个\r\nwatch([count, name], ([newCount, newName]) => { ... });\r\n\r\n// watchEffect：自动收集依赖\r\nwatchEffect(() => {\r\n  console.log(count.value);  // 自动监听 count\r\n  console.log(state.name);   // 自动监听 state.name\r\n});</code></pre>\r\n        <div class=\"tip\">选择建议：需要旧值或精确控制监听目标用 watch；只关心副作用、不关心旧值用 watchEffect。</div>"
+      },
+      {
+        "num": "06",
+        "question": "说说 Vue3 的新组件 Fragment、Teleport、Suspense",
+        "answer": "<p><strong>Fragment（碎片）</strong>：组件不再需要唯一根节点，可以返回多个根节点。</p>\r\n        <pre><code>&lt;template&gt;\r\n  &lt;header&gt;Header&lt;/header&gt;\r\n  &lt;main&gt;Content&lt;/main&gt;\r\n  &lt;footer&gt;Footer&lt;/footer&gt;\r\n&lt;!-- Vue2 需要包一个 div，Vue3 不需要 --&gt;\r\n&lt;/template&gt;</code></pre>\r\n        <p><strong>Teleport（传送门）</strong>：将组件内容渲染到指定 DOM 节点，常用于弹窗。</p>\r\n        <pre><code>&lt;teleport to=\"body\"&gt;\r\n  &lt;div class=\"modal\"&gt;弹窗内容&lt;/div&gt;\r\n&lt;/teleport&gt;\r\n&lt;!-- 渲染到 body 下，避免父级 overflow/z-index 问题 --&gt;</code></pre>\r\n        <p><strong>Suspense（悬念）</strong>：管理异步组件的加载状态。</p>\r\n        <pre><code>&lt;suspense&gt;\r\n  &lt;template #default&gt;\r\n    &lt;AsyncComponent /&gt;\r\n  &lt;/template&gt;\r\n  &lt;template #fallback&gt;\r\n    &lt;div&gt;加载中...&lt;/div&gt;\r\n  &lt;/template&gt;\r\n&lt;/suspense&gt;</code></pre>"
+      },
+      {
+        "num": "07",
+        "question": "Vue3 的生命周期有哪些变化？",
+        "answer": "<p>Vue3 生命周期改为了 setup 中调用的钩子函数，名称加了 <code>on</code> 前缀：</p>\r\n        <ul>\r\n          <li><code>beforeCreate</code> / <code>created</code> → 直接在 <code>setup</code> 中写</li>\r\n          <li><code>beforeMount</code> → <code>onBeforeMount</code></li>\r\n          <li><code>mounted</code> → <code>onMounted</code></li>\r\n          <li><code>beforeUpdate</code> → <code>onBeforeUpdate</code></li>\r\n          <li><code>updated</code> → <code>onUpdated</code></li>\r\n          <li><code>beforeDestroy</code> → <code>onBeforeUnmount</code>（改名）</li>\r\n          <li><code>destroyed</code> → <code>onUnmounted</code>（改名）</li>\r\n        </ul>\r\n        <pre><code>&lt;script setup&gt;\r\nimport { onMounted, onBeforeUnmount } from 'vue';\r\n\r\nonMounted(() => {\r\n  console.log('DOM 已挂载');\r\n});\r\n\r\nonBeforeUnmount(() => {\r\n  console.log('组件即将卸载');\r\n  // 清除定时器、事件监听等\r\n});\r\n&lt;/script&gt;</code></pre>"
+      },
+      {
+        "num": "08",
+        "question": "script setup 语法糖有什么好处？",
+        "answer": "<p><code>&lt;script setup&gt;</code> 是 Vue3.2+ 的编译时语法糖，简化了 Composition API 的写法：</p>\r\n        <ul>\r\n          <li>无需 <code>return</code>：顶层变量/函数自动暴露给模板</li>\r\n          <li>无需 <code>components</code> 注册：import 的组件直接使用</li>\r\n          <li>更好的运行时性能：编译时优化</li>\r\n          <li>更好的 TypeScript 支持</li>\r\n        </ul>\r\n        <pre><code>&lt;script setup&gt;\r\nimport { ref } from 'vue';\r\nimport ChildComp from './Child.vue';\r\n\r\n// 自动暴露给模板\r\nconst count = ref(0);\r\nconst increment = () => count.value++;\r\n\r\n// defineProps / defineEmits 编译宏\r\nconst props = defineProps({ title: String });\r\nconst emit = defineEmits(['change']);\r\n&lt;/script&gt;\r\n\r\n&lt;template&gt;\r\n  &lt;h1&gt;{{ props.title }}&lt;/h1&gt;\r\n  &lt;button @click=\"increment\"&gt;{{ count }}&lt;/button&gt;\r\n  &lt;ChildComp /&gt;\r\n&lt;/template&gt;</code></pre>"
+      },
+      {
+        "num": "09",
+        "question": "Vue3 的 Tree-shaking 是怎么实现的？",
+        "answer": "<p>Vue3 的全局 API 改为通过 ES Module 按需导入，打包工具可以摇掉未使用的代码：</p>\r\n        <pre><code>// Vue2：所有 API 挂载在 Vue 上\r\nimport Vue from 'vue';\r\nVue.nextTick();  // 即使不用也打包进去\r\n\r\n// Vue3：按需导入\r\nimport { nextTick, ref } from 'vue';\r\n// 不导入的 API 会被 Tree-shaking 移除</code></pre>\r\n        <p><strong>效果</strong>：Vue3 的最小打包体积从 Vue2 的 ~20KB 降到 ~10KB（gzip 后）。</p>\r\n        <div class=\"tip\">原理：Vue3 源码大量使用函数声明 + ES Module export，没有副作用，打包工具可以安全移除未引用的函数。</div>"
+      },
+      {
+        "num": "10",
+        "question": "如何编写自定义 Composable（Hook）？",
+        "answer": "<p>Composable 是 Vue3 替代 mixin 的逻辑复用方案，约定以 <code>use</code> 开头命名：</p>\r\n        <pre><code>// useMouse.js\r\nimport { ref, onMounted, onUnmounted } from 'vue';\r\n\r\nexport function useMouse() {\r\n  const x = ref(0);\r\n  const y = ref(0);\r\n\r\n  const update = (e) => {\r\n    x.value = e.pageX;\r\n    y.value = e.pageY;\r\n  };\r\n\r\n  onMounted(() => {\r\n    window.addEventListener('mousemove', update);\r\n  });\r\n\r\n  onUnmounted(() => {\r\n    window.removeEventListener('mousemove', update);\r\n  });\r\n\r\n  return { x, y };\r\n}\r\n\r\n// 使用\r\n&lt;script setup&gt;\r\nimport { useMouse } from './useMouse';\r\nconst { x, y } = useMouse();\r\n&lt;/script&gt;\r\n\r\n&lt;template&gt;Mouse: {{ x }}, {{ y }}&lt;/template&gt;</code></pre>\r\n        <div class=\"tip\">优势：相比 mixin，来源清晰、无命名冲突、TypeScript 类型推导完整。</div>"
+      }
+    ]
+  },
+  {
+    "id": "react",
+    "category": "Web 框架",
+    "icon": "R",
+    "title": "React",
+    "badge": "前端框架 · 生态篇",
+    "description": "用于构建用户界面的 JavaScript 库，组件化、声明式、一次学习随处编写。以下是 React 面试高频知识点。",
+    "qa": [
+      {
+        "num": "01",
+        "question": "React 的虚拟 DOM 是什么？Diff 算法怎么工作？",
+        "answer": "<p><strong>虚拟 DOM</strong>：用 JS 对象描述真实 DOM，状态变化时生成新 VNode，与旧 VNode 对比（Diff），最后只更新差异部分，减少直接 DOM 操作。</p>\r\n        <p><strong>Diff 算法策略（O(n) 复杂度）</strong>：</p>\r\n        <ul>\r\n          <li><strong>同层比较</strong>：只比较同一层级的节点</li>\r\n          <li><strong>类型不同直接替换</strong>：不同类型的元素（如 div → span）直接销毁重建</li>\r\n          <li><strong>key 标识</strong>：列表用 key 复用节点，减少创建/销毁</li>\r\n        </ul>\r\n        <pre><code>// 虚拟 DOM 结构\r\n{\r\n  type: 'div',\r\n  props: { className: 'box' },\r\n  children: [\r\n    { type: 'h1', props: {}, children: 'Hello' }\r\n  ]\r\n}</code></pre>\r\n        <div class=\"tip\">面试要点：虚拟 DOM 的核心价值不在于比直接操作 DOM 快，而在于<strong>声明式开发</strong>和<strong>跨平台</strong>能力。</div>"
+      },
+      {
+        "num": "02",
+        "question": "React 常用的 Hooks 有哪些？",
+        "answer": "<ul>\r\n          <li><code>useState</code>：状态管理</li>\r\n          <li><code>useEffect</code>：副作用（订阅、请求、DOM 操作）</li>\r\n          <li><code>useRef</code>：获取 DOM 引用 / 存储可变值</li>\r\n          <li><code>useMemo</code>：缓存计算结果</li>\r\n          <li><code>useCallback</code>：缓存函数引用</li>\r\n          <li><code>useContext</code>：跨组件状态共享</li>\r\n          <li><code>useReducer</code>：复杂状态管理（类 Redux）</li>\r\n          <li><code>useLayoutEffect</code>：同步执行副作用（DOM 测量）</li>\r\n        </ul>\r\n        <pre><code>function App() {\r\n  const [count, setCount] = useState(0);\r\n  const inputRef = useRef(null);\r\n\r\n  useEffect(() => {\r\n    document.title = `点击了 ${count} 次`;\r\n    return () => console.log('cleanup'); // 卸载时执行\r\n  }, [count]); // 依赖数组\r\n\r\n  const handleClick = useCallback(() => {\r\n    setCount(c => c + 1);\r\n  }, []);\r\n\r\n  return &lt;input ref={inputRef} /&gt;;\r\n}</code></pre>"
+      },
+      {
+        "num": "03",
+        "question": "setState 是同步还是异步的？",
+        "answer": "<p>React 18 之前：在合成事件和生命周期中是<strong>异步的</strong>（批量更新），在 setTimeout/Promise 中是<strong>同步的</strong>。</p>\r\n        <p>React 18 起：所有 setState 都是<strong>自动批量更新</strong>（Automatic Batching），无论在哪里调用。</p>\r\n        <pre><code>function handleClick() {\r\n  setCount(1);   // 不会立即更新\r\n  setCount(2);   // 批量合并\r\n  console.log(count); // 还是旧值\r\n}\r\n\r\n// 多次 setState 会被合并为一次渲染</code></pre>\r\n        <div class=\"tip\">本质：setState 本身不是异步的，是 React 故意延迟更新以批量优化渲染性能。可以用函数式更新获取最新值：<code>setCount(prev => prev + 1)</code></div>"
+      },
+      {
+        "num": "04",
+        "question": "useEffect 和 useLayoutEffect 的区别？",
+        "answer": "<ul>\r\n          <li><code>useEffect</code>：在<strong>浏览器绘制后</strong>异步执行，不阻塞页面渲染。适合大多数场景</li>\r\n          <li><code>useLayoutEffect</code>：在<strong>DOM 更新后、绘制前</strong>同步执行，会阻塞渲染。适合需要读取 DOM 布局信息并立即修改的场景</li>\r\n        </ul>\r\n        <pre><code>// useEffect：请求、订阅、日志\r\nuseEffect(() => {\r\n  fetch('/api').then(...);\r\n}, []);\r\n\r\n// useLayoutEffect：DOM 测量后立即修改\r\nuseLayoutEffect(() => {\r\n  const height = ref.current.offsetHeight;\r\n  if (height > 500) {\r\n    ref.current.style.height = '500px';\r\n  }\r\n}, []); // 在用户看到闪烁前完成修改</code></pre>\r\n        <div class=\"tip\">优先使用 useEffect，只有遇到闪烁问题时才用 useLayoutEffect。</div>"
+      },
+      {
+        "num": "05",
+        "question": "React 组件间通信有哪些方式？",
+        "answer": "<ul>\r\n          <li><strong>父→子</strong>：<code>props</code></li>\r\n          <li><strong>子→父</strong>：父组件传回调函数，子组件调用</li>\r\n          <li><strong>兄弟组件</strong>：状态提升到共同父组件</li>\r\n          <li><strong>跨层级</strong>：<code>Context</code>（<code>createContext</code> + <code>useContext</code>）</li>\r\n          <li><strong>全局状态</strong>：Redux / Zustand / Jotai</li>\r\n          <li><strong>事件通信</strong>：EventEmitter / 自定义事件</li>\r\n          <li><strong>ref 转发</strong>：<code>useImperativeHandle</code> + <code>forwardRef</code></li>\r\n        </ul>\r\n        <pre><code>// Context 示例\r\nconst ThemeContext = createContext('light');\r\n\r\n// 父组件提供\r\n&lt;ThemeContext.Provider value=\"dark\"&gt;\r\n  &lt;App /&gt;\r\n&lt;/ThemeContext.Provider&gt;\r\n\r\n// 子组件消费\r\nfunction Child() {\r\n  const theme = useContext(ThemeContext);\r\n  return &lt;div className={theme} /&gt;;\r\n}</code></pre>"
+      },
+      {
+        "num": "06",
+        "question": "受控组件和非受控组件的区别？",
+        "answer": "<p><strong>受控组件</strong>：表单值由 React state 控制，每次输入触发 state 更新。</p>\r\n        <pre><code>// 受控组件\r\nconst [value, setValue] = useState('');\r\n&lt;input value={value} onChange={e => setValue(e.target.value)} /&gt;</code></pre>\r\n        <p><strong>非受控组件</strong>：表单值由 DOM 自己管理，用 ref 获取。</p>\r\n        <pre><code>// 非受控组件\r\nconst inputRef = useRef();\r\n&lt;input ref={inputRef} defaultValue=\"默认值\" /&gt;\r\n// 需要时: inputRef.current.value</code></pre>\r\n        <div class=\"tip\">推荐使用受控组件，数据流清晰。非受控组件适合简单场景或集成非 React 代码时。</div>"
+      },
+      {
+        "num": "07",
+        "question": "说说 Redux 的数据流",
+        "answer": "<p>Redux 是单向数据流的状态管理方案：</p>\r\n        <p><strong>数据流</strong>：View → dispatch(action) → Reducer → New State → View 更新</p>\r\n        <pre><code>// 1. 定义 Action Type\r\nconst INCREMENT = 'INCREMENT';\r\n\r\n// 2. 创建 Action\r\nconst increment = () =&gt; ({ type: INCREMENT });\r\n\r\n// 3. Reducer 处理\r\nfunction counter(state = 0, action) {\r\n  switch (action.type) {\r\n    case INCREMENT: return state + 1;\r\n    default: return state;\r\n  }\r\n}\r\n\r\n// 4. 创建 Store\r\nconst store = createStore(counter);\r\n\r\n// 5. 组件中使用\r\nimport { useSelector, useDispatch } from 'react-redux';\r\nfunction Counter() {\r\n  const count = useSelector(s =&gt; s);\r\n  const dispatch = useDispatch();\r\n  return &lt;button onClick={() =&gt; dispatch(increment())}&gt;{count}&lt;/button&gt;;\r\n}</code></pre>\r\n        <div class=\"tip\">三大原则：单一数据源、State 只读、Reducer 纯函数。现代项目也常用 Redux Toolkit（RTK）简化写法。</div>"
+      },
+      {
+        "num": "08",
+        "question": "React 性能优化有哪些手段？",
+        "answer": "<ul>\r\n          <li><code>React.memo</code>：缓存组件，props 不变时不重新渲染</li>\r\n          <li><code>useMemo</code>：缓存昂贵计算结果</li>\r\n          <li><code>useCallback</code>：缓存函数引用，配合 memo 使用</li>\r\n          <li><strong>懒加载</strong>：<code>React.lazy</code> + <code>Suspense</code> 按需加载组件</li>\r\n          <li><strong>虚拟列表</strong>：大量数据用 react-window / react-virtualized</li>\r\n          <li><strong>key 优化</strong>：列表使用稳定唯一的 key</li>\r\n          <li><strong>合理拆分组件</strong>：细粒度组件 + memo 减少重渲染范围</li>\r\n          <li><strong>状态下放</strong>：把状态放到需要它的最小组件中</li>\r\n        </ul>\r\n        <pre><code>// React.memo + useCallback\r\nconst ExpensiveItem = React.memo(({ data, onClick }) =&gt; {\r\n  return &lt;div onClick={onClick}&gt;{data.name}&lt;/div&gt;;\r\n});\r\n\r\nfunction Parent() {\r\n  const [count, setCount] = useState(0);\r\n  const handleClick = useCallback(() =&gt; { ... }, []);\r\n  return &lt;ExpensiveItem data={data} onClick={handleClick} /&gt;;\r\n}</code></pre>"
+      },
+      {
+        "num": "09",
+        "question": "说说 React Fiber 架构",
+        "answer": "<p>React 16 引入的<strong>可中断、可恢复</strong>的协调（Reconciliation）架构。</p>\r\n        <p><strong>核心思想</strong>：将大的渲染任务拆分为多个小任务（Fiber 节点），可以在帧间暂停，让浏览器处理高优先级任务（用户输入、动画），避免长时间阻塞主线程。</p>\r\n        <ul>\r\n          <li>每个组件对应一个 Fiber 节点，形成链表树结构</li>\r\n          <li>两个阶段：<strong>Render 阶段</strong>（可中断，计算变更）→ <strong>Commit 阶段</strong>（不可中断，执行 DOM 操作）</li>\r\n          <li>优先级调度：高优先级任务可以插队</li>\r\n        </ul>\r\n        <pre><code>// Fiber 节点简化结构\r\n{\r\n  type: 'div',           // 组件类型\r\n  key: null,\r\n  child: Fiber | null,   // 第一个子节点\r\n  sibling: Fiber | null, // 兄弟节点\r\n  return: Fiber | null,  // 父节点\r\n  pendingProps: {},      // 待处理 props\r\n  flags: Placement | Update | Deletion\r\n}</code></pre>\r\n        <div class=\"tip\">React 18 的并发特性（Concurrent Features）如 useTransition、useDeferredValue 就是基于 Fiber 架构实现的。</div>"
+      },
+      {
+        "num": "10",
+        "question": "React 事件机制和原生事件有什么区别？",
+        "answer": "<ul>\r\n          <li><strong>合成事件</strong>：React 将事件委托到根节点（React 17 前是 document，17+ 是 root），统一管理</li>\r\n          <li><strong>事件冒泡</strong>：React 合成事件的冒泡不是原生 DOM 冒泡，无法用 <code>e.stopPropagation()</code> 阻止原生事件</li>\r\n          <li><strong>this 绑定</strong>：类组件中事件处理函数需要手动绑定 this（箭头函数或 bind）</li>\r\n          <li><strong>性能优化</strong>：事件委托减少了事件监听器数量</li>\r\n        </ul>\r\n        <pre><code>// React 合成事件\r\n&lt;button onClick={handleClick}&gt;Click&lt;/button&gt;\r\n\r\n// React 17+ 委托在 root 上\r\n// 原生事件先执行 → React 合成事件后执行\r\n// (React 17 前是 document 委托，原生先到 document)\r\n\r\n// 阻止默认行为\r\nfunction handleSubmit(e) {\r\n  e.preventDefault();\r\n}</code></pre>\r\n        <div class=\"tip\">React 17 改变事件委托位置是为了解决多个 React 应用嵌套时的事件冲突问题。</div>"
+      }
+    ]
+  },
+  {
+    "id": "electrical-basics",
+    "category": "电气",
+    "icon": "⚡",
+    "title": "电气基础",
+    "badge": "电气工程 · 基础篇",
+    "description": "直流电与交流电、交流接触器、中间继电器等电气基础知识点整理。",
+    "qa": [
+      {
+        "num": "⚡",
+        "question": "直流电（DC）与交流电（AC）",
+        "answer": "<p><strong>直流电 DC（Direct Current）</strong>：大小、方向都<strong>不随时间变化</strong>。</p>\r\n        <p><strong>交流电 AC（Alternating Current）</strong>：大小、方向<strong>随时间周期性变化</strong>。</p>\r\n        <div class=\"tip\">记忆要点：DC = 不变；AC = 周期性变化。</div>"
+      },
+      {
+        "num": "🔌",
+        "question": "交流电分类：单相电与三相电",
+        "answer": "<p><strong>单相电</strong>：一根火线 + 一根零线</p>\r\n        <ul>\r\n          <li><code>L</code> — 火线（Live）</li>\r\n          <li><code>N</code> — 零线（Neutral）</li>\r\n        </ul>\r\n        <p><strong>三相电</strong>：三根火线</p>\r\n        <ul>\r\n          <li><code>L1</code>、<code>L2</code>、<code>L3</code> — 三根火线</li>\r\n        </ul>\r\n        <div class=\"diagram\">单相电：  L ────┐\r\n                N ────┘  负载\r\n\r\n三相电：  L1 ───┐\r\n          L2 ───┤  负载\r\n          L3 ───┘</div>\r\n        <div class=\"tip\">家庭用电一般为单相电（220V），工业用电多为三相电（380V）。</div>"
+      },
+      {
+        "num": "🔧",
+        "question": "交流接触器 KM",
+        "answer": "<p><strong>工作原理：</strong>利用<strong>电磁力</strong>与<strong>弹簧弹力</strong>相配合，实现触头的接通和分断。</p>\r\n        <p><strong>两种工作状态：</strong></p>\r\n        <ul>\r\n          <li><strong>失电状态（释放状态）</strong>：线圈无电，触头处于初始位置</li>\r\n          <li><strong>得电状态（动作状态）</strong>：线圈通电，电磁力吸合触头</li>\r\n        </ul>\r\n        <p><strong>三个组成部分：</strong></p>\r\n        <ul>\r\n          <li><strong>线圈</strong>：通电产生电磁力</li>\r\n          <li><strong>主触点</strong>：接通/分断主电路（大电流）</li>\r\n          <li><strong>辅助触点</strong>：用于控制电路（小电流），包括常开（NO）和常闭（NC）</li>\r\n        </ul>\r\n        <div class=\"diagram\">交流接触器结构：\r\n\r\n    ┌─────────────────────┐\r\n    │       线圈           │\r\n    │    (A1 ---- A2)      │\r\n    ├─────────────────────┤\r\n    │  主触点  │ 辅助触点   │\r\n    │  L1-L2-L3│  NO  NC   │\r\n    └─────────────────────┘</div>\r\n        <div class=\"tip\"><strong>总结：</strong>线圈得电 → 常开吸合，常闭断开；线圈失电 → 所有常开常闭复位。<br><br><strong>复位</strong>：即常开恢复为常开，常闭恢复为常闭。</div>"
+      },
+      {
+        "num": "🛠️",
+        "question": "中间继电器 KA",
+        "answer": "<p><strong>三个组成部分：</strong></p>\r\n        <ul>\r\n          <li><strong>线圈</strong>：通电产生电磁力</li>\r\n          <li><strong>常开触点（NO）</strong>：线圈得电时闭合</li>\r\n          <li><strong>常闭触点（NC）</strong>：线圈得电时断开</li>\r\n        </ul>\r\n        <p><strong>工作逻辑：</strong></p>\r\n        <ul>\r\n          <li>线圈<strong>得电</strong> → 常开<strong>吸合</strong>，常闭<strong>断开</strong></li>\r\n          <li>线圈<strong>失电</strong> → 常开<strong>闭合复位</strong>（恢复断开），常闭<strong>复位</strong>（恢复闭合）</li>\r\n        </ul>\r\n        <div class=\"diagram\">中间继电器 vs 交流接触器：\r\n\r\n中间继电器 KA          交流接触器 KM\r\n─────────────         ─────────────\r\n触点容量小             触点容量大\r\n用于控制电路           用于主电路\r\n放大信号/增加触点      直接控制负载</div>\r\n        <div class=\"tip\"><strong>记忆口诀：</strong>得电——常开变闭合，常闭变断开；失电——全部回原位。</div>"
+      },
+      {
+        "num": "📋",
+        "question": "触点状态速查表",
+        "answer": "<p>无论是交流接触器 KM 还是中间继电器 KA，触点逻辑相同：</p>\r\n        <div style=\"overflow-x:auto\">\r\n          <table style=\"width:100%;border-collapse:collapse;font-size:14px;margin:10px 0\">\r\n            <thead>\r\n              <tr style=\"border-bottom:2px solid var(--border)\">\r\n                <th style=\"padding:10px 14px;text-align:left\">线圈状态</th>\r\n                <th style=\"padding:10px 14px;text-align:left\">常开触点（NO）</th>\r\n                <th style=\"padding:10px 14px;text-align:left\">常闭触点（NC）</th>\r\n              </tr>\r\n            </thead>\r\n            <tbody>\r\n              <tr style=\"border-bottom:1px solid var(--border)\">\r\n                <td style=\"padding:10px 14px\"><strong>得电</strong></td>\r\n                <td style=\"padding:10px 14px;color:var(--accent)\">吸合（闭合）</td>\r\n                <td style=\"padding:10px 14px;color:var(--accent)\">断开</td>\r\n              </tr>\r\n              <tr style=\"border-bottom:1px solid var(--border)\">\r\n                <td style=\"padding:10px 14px\"><strong>失电</strong></td>\r\n                <td style=\"padding:10px 14px\">复位（断开）</td>\r\n                <td style=\"padding:10px 14px\">复位（闭合）</td>\r\n              </tr>\r\n            </tbody>\r\n          </table>\r\n        </div>\r\n        <div class=\"tip\">常开（NO = Normally Open）：常态下断开，得电后闭合。<br>常闭（NC = Normally Closed）：常态下闭合，得电后断开。</div>"
+      }
+    ]
+  },
+  {
+    "id": "plc",
+    "category": "电气",
+    "icon": "🔌",
+    "title": "PLC 基础知识",
+    "badge": "电气工程 · PLC 篇",
+    "description": "常开常闭、置位复位、上升沿下降沿、定时器、数据类型等 PLC 核心知识点整理。",
+    "qa": [
+      {
+        "num": "⚡",
+        "question": "常开（NO）和常闭（NC）",
+        "answer": "<p><strong>常开（NO = Normally Open）</strong></p>\r\n        <ul>\r\n          <li><strong>原始状态</strong>（按钮没按、线圈没电）：断开，线路不通</li>\r\n          <li><strong>动作后</strong>（按钮按下、线圈得电）：闭合，线路导通</li>\r\n        </ul>\r\n        <div class=\"tip\">俗称：<strong>一动就合，平时断开</strong>。</div>\r\n\r\n        <p style=\"margin-top:16px\"><strong>常闭（NC = Normally Closed）</strong></p>\r\n        <ul>\r\n          <li><strong>原始状态</strong>（按钮没按、线圈没电）：闭合，线路通</li>\r\n          <li><strong>动作后</strong>（按钮按下、线圈得电）：断开，线路切断</li>\r\n        </ul>\r\n        <div class=\"tip\">俗称：<strong>一动就断，平时导通</strong>。</div>\r\n\r\n        <div class=\"diagram\">常开 NO              常闭 NC\r\n\r\n  原始状态：            原始状态：\r\n  ──/ ──  (断开)       ──| ──  (闭合)\r\n\r\n  动作后：              动作后：\r\n  ──| ──  (闭合)       ──/ ──  (断开)</div>"
+      },
+      {
+        "num": "🔒",
+        "question": "置位（S）/ 复位（R）",
+        "answer": "<p><strong>置位（S = Set）</strong>：自锁，一直有电。即使触发信号消失，线圈仍然保持得电状态。</p>\r\n        <p><strong>复位（R = Reset）</strong>：清零/断电，让它没电。解除自锁状态。</p>\r\n        <div class=\"tip\">西门子置位 S、复位 R 线圈下方的数字 <code>N</code>，代表<strong>连续操作多少个位</strong>，取值范围：<code>0~255</code>。</div>\r\n        <div class=\"diagram\">置位 S：按下 → 线圈得电并保持（自锁）\r\n         松手 → 线圈仍然有电\r\n\r\n复位 R：按下 → 线圈断电\r\n         松手 → 线圈仍然没电\r\n\r\n典型应用：电机启停控制\r\n  启动按钮 → S（置位）→ 电机运行\r\n  停止按钮 → R（复位）→ 电机停止</div>"
+      },
+      {
+        "num": "📈",
+        "question": "上升沿与下降沿",
+        "answer": "<p><strong>上升沿（EU / PLS / ↑）</strong></p>\r\n        <p>触点由<strong>断开变接通</strong>的那一瞬间，信号从 <code>OFF→ON</code>（<code>0→1</code>），瞬间产生一个<strong>扫描周期的脉冲信号</strong>，维持 PLC 1 个扫描周期，之后立刻断开。</p>\r\n\r\n        <p style=\"margin-top:14px\"><strong>下降沿（ED / PLF / ↓）</strong></p>\r\n        <p>触点由<strong>接通变断开</strong>的那一瞬间，信号从 <code>ON→OFF</code>（<code>1→0</code>），瞬间产生一个<strong>扫描周期的脉冲信号</strong>，维持 PLC 1 个扫描周期，之后立刻断开。</p>\r\n\r\n        <div class=\"diagram\">信号波形：\r\n\r\n        ┌──────┐              ┌──────\r\n        │      │              │\r\n  ──────┘      └──────────────┘\r\n        ↑      ↑              ↑\r\n     上升沿   下降沿        上升沿\r\n     (0→1)   (1→0)         (0→1)\r\n\r\n脉冲输出：\r\n     │      │              │\r\n  ───┘      └──────────────┘\r\n     1个     1个             1个\r\n   扫描周期 扫描周期       扫描周期</div>\r\n        <div class=\"tip\">核心要点：上升沿/下降沿只在一个扫描周期内有效，常用于<strong>触发一次性动作</strong>，如计数、状态切换。</div>"
+      },
+      {
+        "num": "⏱️",
+        "question": "定时器（TON / TOF / TONR）",
+        "answer": "<p><strong>接通延时定时器（TON）</strong></p>\r\n        <p>按下按钮，到达预定的时间后电机启动；松手电机立刻停。</p>\r\n        <div class=\"diagram\">TON 接通延时：\r\n  按钮 ────────────────────┐ 松手\r\n                            │\r\n  定时 ────|====设定时间====|──\r\n                            \r\n  输出                    ┌──┐\r\n  ───────────────────────┘  └── 立刻断开</div>\r\n\r\n        <p style=\"margin-top:14px\"><strong>断电延时定时器（TOF）</strong></p>\r\n        <p>按下按钮，计时器常开触点立刻吸合通电；松开按钮后，到达预定时间常开才断开。</p>\r\n        <div class=\"diagram\">TOF 断电延时：\r\n  按钮按下 ──────┐ 松手\r\n                 │\r\n  输出 ──────────┤============设定时间====┐\r\n                                         │\r\n                                    延时后才断开</div>\r\n\r\n        <p style=\"margin-top:14px\"><strong>带保持的接通延时定时器（TONR）</strong></p>\r\n        <p>按下按钮会记录当前按下的时间，下次按下时会从上次记录的时间继续累计计时。需要手动复位才能清零。</p>\r\n        <div class=\"diagram\">TONR 带保持延时：\r\n  按下 3s ── 松开 ── 再按下 2s ── 松开 ── 再按下\r\n                                    │\r\n                          累计计时 = 3s + 2s + ...\r\n                          到达设定时间后输出</div>"
+      },
+      {
+        "num": "📋",
+        "question": "定时器类型与时基对照表",
+        "answer": "<p>不同定时器号对应不同的时基和最大定时值：</p>\r\n        <div style=\"overflow-x:auto\">\r\n          <table>\r\n            <thead>\r\n              <tr>\r\n                <th>定时器类型</th>\r\n                <th>时基</th>\r\n                <th>最大值</th>\r\n                <th>定时器号</th>\r\n              </tr>\r\n            </thead>\r\n            <tbody>\r\n              <tr><td><strong>TON、TOF</strong></td><td>1ms</td><td>32.767s</td><td><code>T32、T96</code></td></tr>\r\n              <tr><td><strong>TON、TOF</strong></td><td>10ms</td><td>327.67s</td><td><code>T33-T36、T97-T100</code></td></tr>\r\n              <tr><td><strong>TON、TOF</strong></td><td>100ms</td><td>3276.7s</td><td><code>T37-T63、T101-T255</code></td></tr>\r\n              <tr><td><strong>TONR</strong></td><td>1ms</td><td>32.767s</td><td><code>T0、T64</code></td></tr>\r\n              <tr><td><strong>TONR</strong></td><td>10ms</td><td>327.67s</td><td><code>T1-T4、T65-T68</code></td></tr>\r\n              <tr><td><strong>TONR</strong></td><td>100ms</td><td>3276.7s</td><td><code>T5-T31、T69-T95</code></td></tr>\r\n            </tbody>\r\n          </table>\r\n        </div>\r\n        <div class=\"tip\">时基越小精度越高，但最大定时时间越短。100ms 时基可定时最长约 54 分钟。</div>"
+      },
+      {
+        "num": "📊",
+        "question": "PLC 数据类型",
+        "answer": "<div style=\"overflow-x:auto\">\r\n          <table>\r\n            <thead>\r\n              <tr>\r\n                <th>数据类型</th>\r\n                <th>长度（bit）</th>\r\n                <th>范围</th>\r\n              </tr>\r\n            </thead>\r\n            <tbody>\r\n              <tr><td><strong>位（Bool）</strong></td><td>1</td><td><code>0 / 1</code></td></tr>\r\n              <tr><td><strong>字节（Byte）</strong></td><td>8</td><td><code>0 ~ 255</code></td></tr>\r\n              <tr><td><strong>字（Word）</strong></td><td>16</td><td><code>0 ~ 65535</code></td></tr>\r\n              <tr><td><strong>双字（DWord）</strong></td><td>32</td><td><code>0 ~ 4294967295</code></td></tr>\r\n              <tr><td><strong>整数（Int）</strong></td><td>16</td><td><code>-32768 ~ 32767</code></td></tr>\r\n              <tr><td><strong>双整数（DInt）</strong></td><td>32</td><td><code>±2147483647</code></td></tr>\r\n              <tr><td><strong>浮点数（Real）</strong></td><td>32</td><td>浮点数</td></tr>\r\n            </tbody>\r\n          </table>\r\n        </div>\r\n        <div class=\"tip\">记忆口诀：Bool 1 位、Byte 8 位、Word/Int 16 位、DWord/DInt/Real 32 位。Word 无符号、Int 有符号。</div>\r\n        <div class=\"diagram\">数据类型层级关系：\r\n\r\n  位 Bool (1 bit)\r\n   └─ 字节 Byte (8 bit = 8 个 Bool)\r\n       └─ 字 Word (16 bit = 2 个 Byte)\r\n           └─ 双字 DWord (32 bit = 2 个 Word)\r\n\r\n  有符号版本：Int (16 bit) / DInt (32 bit)\r\n  小数版本：  Real (32 bit 浮点数)</div>"
+      }
+    ]
+  }
+]
